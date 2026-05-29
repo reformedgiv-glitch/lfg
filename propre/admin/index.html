@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — La Ferme des Garrates</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- ══ LOGIN ══════════════════════════════════════════ -->
+<div id="admin-login" style="display:flex">
+  <div class="admin-login">
+    <div class="login-card">
+      <div class="login-card__logo"><img src="../assets/logo.jpg" alt="Logo" style="width:64px;height:64px;border-radius:10px;object-fit:contain;background:white;padding:3px"></div>
+      <h2>Administration</h2>
+      <p>La Ferme des Garrates</p>
+      <form id="form-login" novalidate>
+        <div class="form-group">
+          <label for="admin-mdp">Mot de passe</label>
+          <input class="input" type="password" id="admin-mdp" placeholder="••••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-login">Se connecter →</button>
+        <div class="login-error" id="login-error"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APPLICATION ════════════════════════════════════ -->
+<div id="admin-app" class="admin-layout" style="display:none">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-brand">
+      <img src="../assets/logo.jpg" alt="Logo La Ferme des Garrates"
+           style="width:64px;height:64px;border-radius:10px;object-fit:contain;background:white;padding:3px;margin-bottom:.5rem;box-shadow:0 2px 8px rgba(0,0,0,.3)">
+      <h2>Ferme des Garrates</h2>
+      <p>Panneau d'administration</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Général</div>
+      <div class="sidebar-item active" data-panel="tableau-bord">
+        <span class="icon">📊</span><span class="label">Tableau de bord</span>
+      </div>
+      <div class="sidebar-item" data-panel="commandes">
+        <span class="icon">📦</span><span class="label">Commandes</span>
+      </div>
+      <div class="sidebar-item" data-panel="archives">
+        <span class="icon">🗄️</span><span class="label">Archives</span>
+      </div>
+
+      <div class="sidebar-section">Catalogue</div>
+      <div class="sidebar-item" data-panel="produits">
+        <span class="icon">🥦</span><span class="label">Produits</span>
+      </div>
+      <div class="sidebar-item" data-panel="produits-pro">
+        <span class="icon">🏭</span><span class="label">Produits Pro</span>
+      </div>
+
+      <div class="sidebar-section">Page commande</div>
+      <div class="sidebar-item" data-panel="creneaux">
+        <span class="icon">📅</span><span class="label">Créneaux</span>
+      </div>
+      <div class="sidebar-item" data-panel="texte">
+        <span class="icon">✏️</span><span class="label">Texte d'accueil</span>
+      </div>
+
+      <div class="sidebar-section">Site</div>
+      <div class="sidebar-item" data-panel="news">
+        <span class="icon">📰</span><span class="label">Actualités</span>
+      </div>
+      <div class="sidebar-item" data-panel="clients">
+        <span class="icon">👥</span><span class="label">Clients</span>
+      </div>
+      <div class="sidebar-item" data-panel="factures">
+        <span class="icon">🧾</span><span class="label">Factures Pro</span>
+      </div>
+      <div class="sidebar-item" data-panel="factures-mensuelles">
+        <span class="icon">📅</span><span class="label">Facturation mensuelle</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank">🌐 Voir le site →</a>
+      <a href="#" id="btn-deconnexion" style="margin-top:.4rem">🚪 Se déconnecter</a>
+    </div>
+  </aside>
+
+  <!-- Contenu -->
+  <main class="admin-main">
+    <!-- Overlay sidebar mobile -->
+    <div class="admin-sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="admin-topbar">
+      <button class="admin-burger" id="btn-burger" style="display:none;margin-right:var(--s)" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 id="admin-titre">Tableau de bord</h1>
+      <div class="admin-topbar__actions">
+        <a href="../pages/commandes.html" target="_blank" class="btn btn--secondaire btn--sm">🛒 Page commandes</a>
+      </div>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- ── TABLEAU DE BORD ── -->
+      <div class="admin-panel active" id="panel-tableau-bord">
+        <div class="stats-grid">
+          <div class="stat-card stat-card--bleu">
+            <div class="stat-card__label">Nouvelles commandes</div>
+            <div class="stat-card__val" id="stat-nouvelles">—</div>
+            <div class="stat-card__sub">En attente de traitement</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Commandes aujourd'hui</div>
+            <div class="stat-card__val" id="stat-aujourd">—</div>
+            <div class="stat-card__sub">Reçues ce jour</div>
+          </div>
+          <div class="stat-card stat-card--orange">
+            <div class="stat-card__label">Chiffre d'affaires</div>
+            <div class="stat-card__val" id="stat-ca">—</div>
+            <div class="stat-card__sub">Hors annulées</div>
+          </div>
+          <div class="stat-card stat-card--rouge">
+            <div class="stat-card__label">En attente</div>
+            <div class="stat-card__val" id="stat-attente">—</div>
+            <div class="stat-card__sub">Nouvelles + Confirmées</div>
+          </div>
+        </div>
+        <h3 style="margin-bottom:var(--m)">Dernières commandes</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr>
+              <th>N°</th><th>Date</th><th>Client</th>
+              <th>Statut</th><th>Paiement</th><th>Total</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="tbody-dashboard">
+              <tr><td colspan="7" class="table-empty" style="text-align:center;padding:2rem;color:var(--texte-leger)">Aucune commande.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── COMMANDES ── -->
+      <div class="admin-panel" id="panel-commandes">
+        <div class="panel-toolbar">
+          <div class="panel-filters">
+            <button class="filter-btn active" data-s="tous">Toutes</button>
+            <button class="filter-btn" data-s="nouvelle">Nouvelles</button>
+            <button class="filter-btn" data-s="confirmee">Confirmées</button>
+            <button class="filter-btn" data-s="prete">Prêtes</button>
+            <button class="filter-btn" data-s="livree">Livrées</button>
+          </div>
+          <div class="panel-actions">
+            <button class="btn btn--sm btn--secondaire" id="btn-archiver-livrees" title="Archive toutes les commandes Livrées et Annulées">🗄️ Archiver les livrées</button>
+            <button class="btn btn--sm btn--secondaire" id="btn-print-recap"  title="Imprime commandes actives (Nouvelles/Confirmées/Prêtes)">🖨️ Récap en cours</button>
+            <button class="btn btn--sm btn--secondaire" id="btn-print-tout"   title="Imprime toutes les commandes actives">🖨️ Tout imprimer</button>
+            <button class="btn btn--sm btn--secondaire" id="btn-export-csv">📥 CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr>
+              <th>N°</th><th>Date</th><th>Client</th>
+              <th>Statut</th><th>Paiement</th><th>Total</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="tbody-commandes">
+              <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--texte-leger)">Aucune commande.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── ARCHIVES ── -->
+      <div class="admin-panel" id="panel-archives">
+        <div class="panel-toolbar">
+          <div>
+            <h2 style="margin:0">🗄️ Archives</h2>
+            <p style="margin:.2rem 0 0;color:var(--texte-leger);font-size:.88rem">Commandes livrées, annulées ou archivées manuellement.</p>
+          </div>
+          <div class="panel-actions">
+            <span id="archives-count" style="font-size:.88rem;color:var(--texte-leger)"></span>
+            <button class="btn btn--sm btn--secondaire" id="btn-export-archives">📥 CSV</button>
+            <button class="btn btn--sm btn--secondaire" id="btn-print-archives" style="border-color:var(--terre);color:var(--terre)">🖨️ Imprimer</button>
+            <button class="btn btn--sm btn--secondaire" id="btn-vider-archives"  style="border-color:#c0392b;color:#c0392b">🗑 Vider</button>
+          </div>
+        </div>
+        <div class="archive-period">
+          <label>Filtrer par période :</label>
+          <select class="input input--select" id="archives-periode">
+            <option value="tout">Toutes les archives</option>
+            <option value="7">7 derniers jours</option>
+            <option value="30">30 derniers jours</option>
+            <option value="90">3 derniers mois</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr>
+              <th>N°</th><th>Date</th><th>Client</th><th>Statut</th>
+              <th>Paiement</th><th>Total</th><th>Archivée le</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="tbody-archives">
+              <tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--texte-leger)">Aucune archive.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── PRODUITS ── -->
+      <div class="admin-panel" id="panel-produits">
+        <div class="panel-toolbar">
+          <div>
+            <h2 style="margin:0">Catalogue produits</h2>
+            <p style="margin:.2rem 0 0;color:var(--texte-leger);font-size:.88rem">Cliquez sur une image pour la changer. Toggle pour activer/désactiver.</p>
+          </div>
+          <button class="btn btn--primaire" id="btn-nouveau-produit">+ Nouveau produit</button>
+        </div>
+        <div class="produits-grid-admin" id="produits-admin-grid">
+          <p style="color:var(--texte-leger)">Chargement…</p>
+        </div>
+      </div>
+
+      <!-- ── PRODUITS PRO ── -->
+      <div class="admin-panel" id="panel-produits-pro">
+        <div class="panel-toolbar">
+          <div>
+            <h2 style="margin:0">🏭 Catalogue Professionnel</h2>
+            <p style="margin:.2rem 0 0;color:var(--texte-leger);font-size:.88rem">Conditionnements en gros · Tarifs pro · Visibles uniquement par les clients pro validés</p>
+          </div>
+          <button class="btn btn--primaire" id="btn-nouveau-produit-pro">+ Nouveau produit pro</button>
+        </div>
+        <div class="produits-grid-admin" id="produits-pro-admin-grid">
+          <p style="color:var(--texte-leger)">Chargement…</p>
+        </div>
+      </div>
+
+      <!-- ── CRÉNEAUX ── -->
+      <div class="admin-panel" id="panel-creneaux">
+        <div class="panel-toolbar">
+          <div>
+            <h2 style="margin:0">Créneaux de récupération</h2>
+            <p style="margin:.2rem 0 0;color:var(--texte-leger);font-size:.88rem">Les créneaux actifs apparaissent sur la page de commande.</p>
+          </div>
+          <button class="btn btn--primaire" id="btn-nouveau-creneau">+ Ajouter</button>
+        </div>
+        <div class="creneaux-list" id="creneaux-admin">
+          <p style="color:var(--texte-leger)">Chargement…</p>
+        </div>
+      </div>
+
+      <!-- ── TEXTE ── -->
+      <div class="admin-panel" id="panel-texte">
+        <h2 style="margin-bottom:var(--s)">Texte d'accueil — Page Commande</h2>
+        <p style="color:var(--texte-leger);margin-bottom:var(--m)">Ce texte s'affiche en haut de la page de commande. Idéal pour les infos de la semaine.</p>
+        <div class="form-group">
+          <textarea class="input" id="admin-texte" rows="8" style="resize:vertical;width:100%;font-family:var(--f-corps)" placeholder="Votre message hebdomadaire…"></textarea>
+        </div>
+        <button class="btn btn--primaire" id="btn-save-texte" style="margin-top:var(--m)">💾 Sauvegarder</button>
+      </div>
+
+      <!-- ── NEWS ── -->
+      <div class="admin-panel" id="panel-news">
+        <div class="panel-toolbar">
+          <h2 style="margin:0">Actualités</h2>
+          <button class="btn btn--primaire" id="btn-nouvelle-news">+ Nouvelle actualité</button>
+        </div>
+        <div id="news-admin-liste"><p style="color:var(--texte-leger)">Chargement…</p></div>
+      </div>
+
+      <!-- ── CLIENTS ── -->
+      <div class="admin-panel" id="panel-clients">
+        <div class="panel-toolbar">
+          <div>
+            <h2 style="margin:0">Clients inscrits</h2>
+            <p style="margin:.2rem 0 0;color:var(--texte-leger);font-size:.88rem" id="clients-count"></p>
+          </div>
+          <button class="btn btn--sm btn--secondaire" id="btn-export-clients">📥 CSV</button>
+        </div>
+        <div class="clients-grid" id="clients-admin-grid">
+          <p style="color:var(--texte-leger)">Chargement…</p>
+        </div>
+      </div>
+
+
+<!-- ── FACTURES PRO ── -->
+    <div class="admin-panel" id="panel-factures">
+      <div class="panel-toolbar">
+        <div>
+          <h2 style="margin:0">🧾 Factures Professionnelles</h2>
+          <p style="margin:.2rem 0 0;color:var(--texte-leger);font-size:.88rem">Générées automatiquement à chaque commande pro</p>
+        </div>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <select class="input input--select" id="filtre-statut-facture" style="width:auto">
+            <option value="tous">Tous les statuts</option>
+            <option value="emise">Émises</option>
+            <option value="payee">Payées</option>
+            <option value="annulee">Annulées</option>
+          </select>
+          <button class="btn btn--secondaire btn--sm" id="btn-export-factures-csv">📥 Export CSV</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--m);margin-bottom:var(--l)">
+        <div class="stat-card" style="border-left:4px solid var(--terre)">
+          <div class="stat-card__val" id="fac-total-emis">—</div>
+          <div class="stat-card__label">Total facturé</div>
+        </div>
+        <div class="stat-card" style="border-left:4px solid var(--vert)">
+          <div class="stat-card__val" id="fac-total-paye">—</div>
+          <div class="stat-card__label">Total encaissé</div>
+        </div>
+        <div class="stat-card" style="border-left:4px solid #f59e0b">
+          <div class="stat-card__val" id="fac-total-attente">—</div>
+          <div class="stat-card__label">En attente</div>
+        </div>
+      </div>
+      <div style="width:100%;overflow-x:auto;border-radius:var(--r-lg);box-shadow:0 2px 12px var(--ombre)">
+      <table class="admin-table" id="table-factures" style="min-width:700px">
+        <thead>
+          <tr>
+            <th>N° Facture</th><th>Client</th><th>Date</th><th>Réf. commande</th>
+            <th style="text-align:right">Montant TTC</th>
+            <th style="text-align:center">Statut</th>
+            <th style="text-align:center">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-factures">
+          <tr><td colspan="7" style="text-align:center;color:var(--texte-leger);padding:var(--l)">Chargement…</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+<!-- ── FACTURATION MENSUELLE ── -->
+    <div class="admin-panel" id="panel-factures-mensuelles">
+      <div class="panel-toolbar">
+        <div>
+          <h2 style="margin:0">📅 Facturation Mensuelle Pro</h2>
+          <p style="margin:.2rem 0 0;color:var(--texte-leger);font-size:.88rem">
+            Clients pro avec paiement différé — récap mensuel à générer en fin de mois
+          </p>
+        </div>
+        <button class="btn btn--primaire" id="btn-gen-toutes-mensuelles" style="background:var(--terre)">
+          🧾 Tout générer ce mois
+        </button>
+      </div>
+
+      <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:var(--r);padding:var(--m);margin-bottom:var(--l);font-size:.88rem;color:#92400e">
+        <strong>📋 Comment ça marche :</strong> Les clients pro avec facturation mensuelle passent leurs commandes normalement sans paiement immédiat.
+        En fin de mois, cliquez sur "Générer facture" pour chaque client — une facture récapitulative est créée et envoyée automatiquement par email.
+        Le paiement se règle ensuite selon les modalités convenues (virement, espèces…).
+      </div>
+
+      <div id="factures-mensuelles-container">
+        <p style="color:var(--texte-leger)">Chargement…</p>
+      </div>
+    </div>
+
+    </div><!-- /admin-content -->
+  </main>
+</div><!-- /admin-app -->
+
+<!-- ══ MODAL DÉTAIL COMMANDE ══════════════════════════ -->
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal modal--lg">
+    <button class="modal__close" id="modal-detail-close">✕</button>
+    <div class="detail-header">
+      <div>
+        <h2 style="margin:0">Commande <span id="detail-id"></span></h2>
+        <p>Reçue le <span id="detail-date"></span></p>
+      </div>
+      <span class="badge" id="detail-statut-badge"></span>
+    </div>
+    <div class="detail-infos">
+      <div class="detail-info"><label>Prénom</label><span id="detail-prenom"></span></div>
+      <div class="detail-info"><label>Nom</label><span id="detail-nom"></span></div>
+      <div class="detail-info"><label>Téléphone</label><span id="detail-tel"></span></div>
+      <div class="detail-info"><label>Email</label><span id="detail-email"></span></div>
+      <div class="detail-info"><label>Créneau</label><span id="detail-creneau"></span></div>
+      <div class="detail-info"><label>Paiement</label><span id="detail-paiement"></span></div>
+      <div class="detail-info" id="detail-paiement-statut" style="grid-column:1/-1;display:none;flex-direction:column;gap:.6rem;background:#fffbeb;border:1px solid #fde68a;border-radius:var(--r);padding:var(--m)">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+          <div><label style="display:block;margin-bottom:.3rem">Statut du paiement en ligne</label><span id="detail-paiement-badge"></span></div>
+          <button class="btn btn--sm btn--primaire" id="btn-confirmer-paiement" style="display:none"></button>
+        </div>
+      </div>
+      <div class="detail-info" style="grid-column:1/-1"><label>Note client</label><span id="detail-note"></span></div>
+    </div>
+    <div class="detail-produits">
+      <table>
+        <thead><tr><th>Produit</th><th style="text-align:center">Quantité</th><th style="text-align:right">Prix unit.</th><th style="text-align:right">Sous-total</th></tr></thead>
+        <tbody id="detail-lignes"></tbody>
+      </table>
+      <div class="detail-total">Total : <strong id="detail-total"></strong></div>
+    </div>
+    <div class="detail-actions">
+      <label>Changer le statut :</label>
+      <select class="input input--select" id="select-statut-detail">
+        <option value="nouvelle">🔵 Nouvelle</option>
+        <option value="confirmee">✅ Confirmée</option>
+        <option value="prete">📦 Prête à récupérer</option>
+        <option value="livree">✔️ Livrée / Récupérée</option>
+        <option value="annulee">❌ Annulée</option>
+      </select>
+      <button class="btn btn--primaire btn--sm"   id="btn-maj-statut">💾 Mettre à jour</button>
+      <button class="btn btn--secondaire btn--sm" id="btn-archiver-detail" style="border-color:#7f8c8d;color:#7f8c8d">🗄️ Archiver</button>
+      <button class="btn btn--secondaire btn--sm" id="btn-print-detail" style="border-color:var(--terre);color:var(--terre)">🖨️ Imprimer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL DÉTAIL FACTURE ══════════════════════════ -->
+<div class="modal-overlay" id="modal-facture-detail">
+  <div class="modal" style="max-width:680px">
+    <button class="modal__close" id="modal-fac-close">✕</button>
+    <div style="padding:var(--l)">
+
+      <!-- En-tête facture -->
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--terre);padding-bottom:var(--m);margin-bottom:var(--m)">
+        <div>
+          <div style="font-size:.8rem;color:var(--texte-leger);text-transform:uppercase;letter-spacing:.06em">Facture</div>
+          <div style="font-size:1.5rem;font-weight:700;font-family:var(--f-titre);color:var(--terre)" id="fac-detail-numero">—</div>
+          <div style="font-size:.82rem;color:var(--texte-leger);margin-top:.2rem" id="fac-detail-date">—</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:.8rem;color:var(--texte-leger)">Statut</div>
+          <div id="fac-detail-statut-badge" style="margin:.3rem 0"></div>
+          <!-- Changement de statut -->
+          <select id="fac-detail-statut-select" class="input input--select" style="width:auto;font-size:.82rem;margin-top:.3rem">
+            <option value="emise">⏳ Émise</option>
+            <option value="payee">✅ Payée</option>
+            <option value="annulee">❌ Annulée</option>
+          </select>
+          <button class="btn btn--sm btn--primaire" id="fac-detail-save-statut" style="margin-top:.4rem;width:100%;background:var(--terre)">
+            💾 Enregistrer
+          </button>
+        </div>
+      </div>
+
+      <!-- Infos client -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--m);margin-bottom:var(--m)">
+        <div style="background:var(--creme);border-radius:var(--r);padding:var(--m)">
+          <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;color:var(--texte-leger);margin-bottom:.4rem">Client</div>
+          <div style="font-weight:700" id="fac-detail-client-nom">—</div>
+          <div style="font-size:.82rem;color:var(--texte-leger)" id="fac-detail-client-email">—</div>
+          <div style="font-size:.82rem;color:var(--texte-leger)" id="fac-detail-client-tel">—</div>
+        </div>
+        <div style="background:var(--creme);border-radius:var(--r);padding:var(--m)">
+          <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;color:var(--texte-leger);margin-bottom:.4rem">Référence</div>
+          <div style="font-family:monospace;font-size:.82rem" id="fac-detail-commande-id">—</div>
+          <div style="font-size:.82rem;color:var(--texte-leger);margin-top:.3rem" id="fac-detail-type">—</div>
+        </div>
+      </div>
+
+      <!-- Lignes -->
+      <div style="border-radius:var(--r);overflow:hidden;border:1px solid var(--creme-fonce)">
+        <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+          <thead>
+            <tr style="background:var(--terre)">
+              <th style="padding:.6rem var(--m);text-align:left;color:#fff;font-size:.75rem;text-transform:uppercase">Produit</th>
+              <th style="padding:.6rem var(--m);text-align:center;color:#fff;font-size:.75rem;text-transform:uppercase">Qté</th>
+              <th style="padding:.6rem var(--m);text-align:right;color:#fff;font-size:.75rem;text-transform:uppercase">Montant</th>
+            </tr>
+          </thead>
+          <tbody id="fac-detail-lignes"></tbody>
+        </table>
+      </div>
+
+      <!-- Total -->
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--m) 0;border-top:2px solid var(--terre);margin-top:4px">
+        <div>
+          <div style="font-size:.75rem;color:var(--texte-leger)">TVA non applicable — Art. 293B CGI</div>
+          <div style="font-size:.75rem;color:var(--texte-leger)" id="fac-detail-paiement-date"></div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:.75rem;color:var(--texte-leger)">TOTAL TTC</div>
+          <div style="font-size:1.8rem;font-weight:700;color:var(--terre)" id="fac-detail-total">—</div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div style="display:flex;gap:var(--s);padding-top:var(--m);border-top:1px solid var(--creme-fonce)">
+        <button class="btn btn--secondaire btn--sm" id="fac-detail-print">🖨️ Imprimer</button>
+        <button class="btn btn--primaire btn--sm" id="fac-detail-email" style="background:var(--terre)">📧 Envoyer par email</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL NOUVEAU PRODUIT ══════════════════════════ -->
+<div class="modal-overlay" id="modal-nouveau-produit">
+  <div class="modal">
+    <button class="modal__close" id="modal-np-close">✕</button>
+    <div style="padding:var(--l)">
+      <h2 style="margin-bottom:var(--m)">Nouveau produit</h2>
+      <form id="form-nouveau-produit">
+        <div class="form-group">
+          <label for="np-nom">Nom du produit <span class="req">*</span></label>
+          <input class="input" type="text" id="np-nom" required placeholder="Ex : Tomates cerises">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="np-categorie">Catégorie</label>
+            <select class="input input--select" id="np-categorie">
+              <option value="legumes">Légumes</option>
+              <option value="fruits">Fruits</option>
+              <option value="autres">Autres</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="np-unite">Unité de vente</label>
+            <select class="input input--select" id="np-unite">
+              <option value="kg">kg</option>
+              <option value="unité">Unité</option>
+              <option value="botte">Botte</option>
+              <option value="pièce">Pièce</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="np-prix">Prix (€) <span class="req">*</span></label>
+          <input class="input" type="number" step="0.01" min="0" id="np-prix" required placeholder="Ex : 3.50">
+        </div>
+        <div class="form-group">
+          <label for="np-options">Options de quantité <small style="font-weight:400">(une par ligne)</small></label>
+          <textarea class="input" id="np-options" rows="4" placeholder="0.5 kg&#10;1 kg&#10;2 kg"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Image du produit <small style="font-weight:400">(optionnelle)</small></label>
+          <div class="upload-zone" id="np-upload-zone">
+            <input type="file" accept="image/*" id="np-image">
+            <div class="upload-zone__icon">📷</div>
+            <p>Cliquer ou glisser une image ici</p>
+            <small>JPG, PNG, WebP</small>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primaire btn--full" style="padding:.9rem">✅ Créer le produit</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL NEWS ══════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-news-admin">
+  <div class="modal modal--lg">
+    <button class="modal__close" id="modal-news-close">✕</button>
+    <div style="padding:var(--l)">
+      <h2 style="margin-bottom:var(--m)">Actualité</h2>
+      <form id="form-news">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="news-titre">Titre <span class="req">*</span></label>
+            <input class="input" type="text" id="news-titre" required placeholder="Titre de l'actualité">
+          </div>
+          <div class="form-group">
+            <label for="news-categorie">Catégorie</label>
+            <select class="input input--select" id="news-categorie">
+              <option value="Saison">Saison</option>
+              <option value="Nouveauté">Nouveauté</option>
+              <option value="Événement">Événement</option>
+              <option value="Info">Info</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="news-date">Date</label>
+          <input class="input" type="date" id="news-date">
+        </div>
+        <div class="form-group">
+          <label for="news-resume">Résumé <small style="font-weight:400">(affiché sur la vignette)</small></label>
+          <textarea class="input" id="news-resume" rows="2" placeholder="Courte description…"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="news-contenu">Contenu complet</label>
+          <textarea class="input" id="news-contenu" rows="6" placeholder="Texte complet de l'actualité…"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="news-image-file">Image <small style="font-weight:400">(optionnelle)</small></label>
+          <input class="input" type="file" accept="image/*" id="news-image-file">
+        </div>
+        <label class="checkbox-line" style="margin-bottom:var(--m)">
+          <input type="checkbox" id="news-publie" checked>
+          Publier immédiatement
+        </label>
+        <button type="submit" class="btn btn--primaire btn--full" style="padding:.9rem">💾 Sauvegarder</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL NOUVEAU PRODUIT PRO ═════════════════════ -->
+<div class="modal-overlay" id="modal-nouveau-produit-pro">
+  <div class="modal" style="max-width:520px">
+    <button class="modal__close" id="modal-np-pro-close">✕</button>
+    <div style="padding:var(--l)">
+      <h2 style="margin-bottom:var(--m)">🏭 Nouveau produit professionnel</h2>
+      <form id="form-nouveau-produit-pro">
+        <div class="form-group">
+          <label for="npp-nom">Nom du produit <span class="req">*</span></label>
+          <input class="input" type="text" id="npp-nom" required placeholder="Ex : Tomates cerises — Colis">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="npp-categorie">Catégorie</label>
+            <select class="input input--select" id="npp-categorie">
+              <option value="legumes">🥦 Légumes</option>
+              <option value="fruits">🍅 Fruits</option>
+              <option value="autres">🌾 Autres</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="npp-unite">Unité de vente</label>
+            <select class="input input--select" id="npp-unite">
+              <option value="kg">kg</option>
+              <option value="unité">Unité</option>
+              <option value="colis">Colis</option>
+              <option value="palette">Palette</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="npp-prix">Prix unitaire (€) <span class="req">*</span></label>
+          <input class="input" type="number" step="0.01" min="0" id="npp-prix" required placeholder="Ex : 2.50">
+        </div>
+        <div class="form-group">
+          <label for="npp-options">Conditionnements disponibles <small style="font-weight:400">(un par ligne)</small></label>
+          <textarea class="input" id="npp-options" rows="4" placeholder="5 kg&#10;10 kg&#10;20 kg"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primaire btn--full" style="padding:.9rem;background:var(--terre)">✅ Créer le produit pro</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Upload preview listener -->
+<script>
+document.getElementById('np-image')?.addEventListener('change', async function() {
+  const file = this.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const zone = document.getElementById('np-upload-zone');
+    zone.innerHTML = `<img src="${e.target.result}" class="upload-preview" alt="Aperçu">`;
+  };
+  reader.readAsDataURL(file);
+});
+</script>
+
+<script src="../js/config.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/print.js"></script>
+<script src="../js/print-facture.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

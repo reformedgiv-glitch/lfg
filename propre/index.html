@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Ferme des Garrates — Maraîchage Bio à Sussargues</title>
+  <meta name="description" content="La Ferme des Garrates, maraîchage biologique à Sussargues (Hérault). Fruits et légumes frais, de saison, cultivés par Adham Moungui. Commandez en ligne.">
+  <meta name="keywords" content="maraîchage bio, légumes bio, fruits bio, Sussargues, Hérault, vente directe, producteur local">
+  <meta property="og:title"       content="La Ferme des Garrates — Maraîchage Bio">
+  <meta property="og:description" content="Fruits et légumes biologiques cultivés avec soin à Sussargues. Commande en ligne, récupération à la ferme.">
+  <meta property="og:type"        content="website">
+  <meta property="og:locale"      content="fr_FR">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ══ NAVIGATION ══════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <img class="nav__logo-img" src="assets/logo.jpg" alt="Logo La Ferme des Garrates">
+      <div class="nav__logo-text">
+        La Ferme des Garrates
+        <small>Maraîchage Bio · Sussargues</small>
+      </div>
+    </a>
+    <ul class="nav__links" data-nav-links>
+      <li><a href="index.html" class="active">Accueil</a></li>
+      <li><a href="pages/ferme.html">Notre Ferme</a></li>
+      <li><a href="pages/commandes.html" class="nav__cta">🛒 Commander</a></li>
+      <li><a href="pages/contact.html">Contact</a></li>
+      <li><div id="nav-user-zone"></div></li>
+    </ul>
+    <button class="nav__burger" data-burger aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ HERO ════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__content">
+    <span class="hero__tag">🌱 Bio &amp; Local</span>
+    <h1>Des légumes vivants,<br>cultivés avec soin</h1>
+    <p>Adham Moungui et son équipe vous accueillent à la Ferme des Garrates. Des fruits et légumes biologiques, cueillis à maturité, livrés directement de la terre à votre table.</p>
+    <div class="hero__btns">
+      <a href="pages/commandes.html" class="btn btn--primaire btn--lg">🛒 Passer commande</a>
+      <a href="pages/ferme.html"     class="btn btn--blanc   btn--lg">Notre ferme</a>
+    </div>
+  </div>
+  <div class="hero__scroll">Découvrir</div>
+</section>
+
+<!-- ══ BANDE VALEURS ═══════════════════════════════ -->
+<div class="valeurs">
+  <div class="valeurs__inner container">
+    <span class="valeur">
+      <svg width="22" height="22" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="AB Bio">
+        <rect width="120" height="120" rx="8" fill="#006B3C"/>
+        <text x="60" y="76" font-family="Arial Black,sans-serif" font-size="52" font-weight="900" fill="white" text-anchor="middle">AB</text>
+      </svg>
+      Agriculture Biologique certifiée
+    </span>
+    <span class="valeur"><span>📍</span> Sussargues, Hérault</span>
+    <span class="valeur"><span>🤝</span> Vente directe producteur</span>
+    <span class="valeur"><span>🗓️</span> Commande à la semaine</span>
+  </div>
+</div>
+
+<!-- ══ APERÇU FERME ════════════════════════════════ -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="grid-2">
+      <div class="grid-2__photo anim">
+        <img src="assets/stand1.jpg" alt="Stand de la Ferme des Garrates au marché">
+      </div>
+      <div class="anim">
+        <span class="badge badge--vert">Notre histoire</span>
+        <h2>Cultivés avec passion depuis Sussargues</h2>
+        <p>Adham Moungui a fondé la Ferme des Garrates avec un objectif simple : cultiver des fruits et légumes sains, respectueux de la terre et des saisons, et les proposer directement aux habitants de la région.</p>
+        <p>Grâce à des méthodes biologiques et raisonnées, chaque légume est cultivé sans pesticide et récolté à la main pour vous offrir le meilleur des saveurs.</p>
+        <div class="stats">
+          <div class="stat"><span class="stat__val">100%</span><span class="stat__label">Agriculture biologique</span></div>
+          <div class="stat"><span class="stat__val">0</span><span class="stat__label">Intermédiaire — vente directe</span></div>
+          <div class="stat"><span class="stat__val">+20</span><span class="stat__label">Variétés cultivées</span></div>
+          <div class="stat"><span class="stat__val">Local</span><span class="stat__label">Sussargues, Hérault (34)</span></div>
+        </div>
+        <a href="pages/ferme.html" class="btn btn--primaire" style="margin-top:var(--l)">En savoir plus →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NEWS ════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section__titre anim">
+      <h2>Actualités de la ferme</h2>
+      <p>Les dernières nouvelles des champs, des récoltes et des nouveautés</p>
+    </div>
+    <div class="news-grid" id="news-grid">
+      <p class="news-vide">Chargement…</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ═════════════════════════════════════════ -->
+<section class="section section--dark" style="text-align:center">
+  <div class="container">
+    <span style="font-family:var(--f-accent);font-size:1.4rem;color:var(--vert-pale);display:block;margin-bottom:var(--s)">Prêt à commander ?</span>
+    <h2 style="color:var(--blanc);margin-bottom:var(--m)">Recevez vos légumes frais cette semaine</h2>
+    <p style="color:rgba(245,237,216,.8);max-width:520px;margin:0 auto var(--l)">Passez votre commande avant le jeudi soir et récupérez votre panier directement à la ferme.</p>
+    <a href="pages/commandes.html" class="btn btn--primaire btn--lg">🛒 Voir les produits disponibles</a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3 style="font-family:var(--f-titre);color:var(--vert-pale)">La Ferme des Garrates</h3>
+        <p>Maraîchage biologique à Sussargues, dans l'Hérault. Fruits et légumes de saison, vente directe du producteur au consommateur.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul class="footer__links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="pages/ferme.html">Notre Ferme</a></li>
+          <li><a href="pages/commandes.html">Commander</a></li>
+          <li><a href="pages/contact.html">Contact &amp; Réseaux</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Légal</h4>
+        <ul class="footer__links">
+          <li><a href="pages/mentions-legales.html">Mentions légales</a></li>
+          <li><a href="pages/confidentialite.html">Confidentialité</a></li>
+          <li><a href="pages/cgv.html">CGV</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 La Ferme des Garrates · Adham Moungui · SIRET 752 415 323 00027</p>
+      <div class="footer__legal">
+        <a href="pages/mentions-legales.html">Mentions légales</a>
+        <a href="pages/confidentialite.html">Confidentialité</a>
+        <a href="pages/cgv.html">CGV</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ MODAL NEWS ══════════════════════════════════ -->
+<div class="modal-overlay" id="modal-news">
+  <div class="modal">
+    <button class="modal__close" id="modal-news-close" aria-label="Fermer">✕</button>
+    <div style="padding:var(--l)">
+      <div style="display:flex;gap:var(--s);align-items:center;margin-bottom:var(--m)">
+        <span class="badge badge--vert" id="modal-news-categorie"></span>
+        <time id="modal-news-date" class="text-light" style="font-size:.8rem"></time>
+      </div>
+      <h2 id="modal-news-titre" style="margin-bottom:var(--m)"></h2>
+      <img id="modal-news-img" src="" alt="" style="width:100%;border-radius:var(--r);margin-bottom:var(--m);display:none">
+      <p id="modal-news-contenu" style="white-space:pre-wrap;line-height:1.8"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL AUTH ══════════════════════════════════ -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal">
+    <button class="modal__close" data-modal-close aria-label="Fermer">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth-tab="connexion">Se connecter</button>
+      <button class="auth-tab"        data-auth-tab="inscription">Créer un compte</button>
+    </div>
+    <div class="auth-body">
+      <div class="auth-panel active" data-auth-panel="connexion">
+        <h3 style="margin-bottom:var(--m)">Bon retour 🌿</h3>
+        <div class="auth-msg auth-msg--err" id="login-erreur"></div>
+        <form id="form-connexion" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input class="input" type="email" id="login-email" required placeholder="votre@email.fr" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="login-mdp">Mot de passe</label>
+            <input class="input" type="password" id="login-mdp" required placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn-auth">Se connecter →</button>
+        </form>
+        <p style="text-align:center;margin-top:var(--m);font-size:.85rem" class="text-light">
+          Pas encore de compte ?
+          <a href="#" onclick="Auth._switchTab('inscription');return false" style="color:var(--vert);font-weight:700">Créer un compte</a>
+        </p>
+      </div>
+      <div class="auth-panel" data-auth-panel="inscription">
+        <h3 style="margin-bottom:var(--m)">Rejoindre la ferme 🌱</h3>
+        <div class="auth-msg auth-msg--err" id="reg-erreur"></div>
+        <div class="auth-msg auth-msg--ok"  id="reg-succes"></div>
+        <form id="form-inscription" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-prenom">Prénom <span class="req">*</span></label>
+              <input class="input" type="text" id="reg-prenom" required placeholder="Prénom" autocomplete="given-name">
+            </div>
+            <div class="form-group">
+              <label for="reg-nom">Nom <span class="req">*</span></label>
+              <input class="input" type="text" id="reg-nom" required placeholder="Nom" autocomplete="family-name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-telephone">Téléphone <span class="req">*</span></label>
+            <input class="input" type="tel" id="reg-telephone" required placeholder="06 XX XX XX XX" autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email <span class="req">*</span></label>
+            <input class="input" type="email" id="reg-email" required placeholder="votre@email.fr" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="reg-mdp">Mot de passe <span class="req">*</span></label>
+            <input class="input" type="password" id="reg-mdp" required placeholder="Min. 6 caractères" autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label for="reg-mdp2">Confirmer <span class="req">*</span></label>
+            <input class="input" type="password" id="reg-mdp2" required placeholder="••••••••" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn-auth">Créer mon compte →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COOKIES ═════════════════════════════════════ -->
+<div id="cookies-banner">
+  <div class="cookies__text">
+    🍪 Ce site utilise des données locales pour gérer vos commandes et votre compte. Aucune donnée transmise à des tiers.
+    <a href="pages/confidentialite.html">En savoir plus</a>
+  </div>
+  <div class="cookies__actions">
+    <button class="btn-cookie-refuse" data-cookies-refuse>Refuser</button>
+    <button class="btn-cookie-accept" data-cookies-accept>Accepter</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/page-accueil.js"></script>
+</body>
+</html>

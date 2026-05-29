@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commander — La Ferme des Garrates</title>
+  <meta name="description" content="Passez votre commande de fruits et légumes biologiques à la Ferme des Garrates, Sussargues.">
+  <meta property="og:title" content="Commander — La Ferme des Garrates">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/commandes.css">
+</head>
+<body>
+
+<!-- ══ NAVIGATION ══════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="../index.html" class="nav__logo">
+      <img class="nav__logo-img" src="../assets/logo.jpg" alt="Logo La Ferme des Garrates" style="border-radius:6px;object-fit:contain;background:white;padding:2px">
+      <div class="nav__logo-text">La Ferme des Garrates<small>Maraîchage Bio · Sussargues</small></div>
+    </a>
+    <ul class="nav__links" data-nav-links>
+      <li><a href="../index.html">Accueil</a></li>
+      <li><a href="ferme.html">Notre Ferme</a></li>
+      <li><a href="commandes.html" class="nav__cta active">🛒 Commander</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><div id="nav-user-zone"></div></li>
+    </ul>
+    <button class="nav__burger" data-burger aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ FIL D'ARIANE ════════════════════════════════ -->
+<div class="breadcrumb">
+  <div class="container breadcrumb__inner">
+    <a href="../index.html">Accueil</a>
+    <span class="breadcrumb__sep">›</span>
+    <span class="breadcrumb__current">Commander</span>
+  </div>
+</div>
+
+<!-- ══ INTRO ═══════════════════════════════════════ -->
+<section class="commande-intro">
+  <div class="container commande-intro__inner">
+    <div>
+      <span class="badge badge--vert" style="margin-bottom:var(--m)">Commande en ligne</span>
+      <h1>Nos produits disponibles</h1>
+      <p>Choisissez vos fruits et légumes parmi les disponibilités de la semaine, puis finalisez votre commande. Paiement en espèces à la récupération ou en ligne par carte.</p>
+      <div class="commande-texte-dynamique" id="commande-texte">Chargement…</div>
+    </div>
+    <div class="creneaux-box">
+      <h3>🕐 Créneaux de récupération</h3>
+      <div id="creneaux-liste">Chargement…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CATALOGUE (onglets particulier / pro) ════════ -->
+<section class="catalogue" id="section-catalogue">
+  <div class="container">
+
+    <!-- Onglets — visibles seulement si compte pro -->
+    <div id="boutique-onglets" style="display:none;margin-bottom:var(--l)">
+      <div style="display:flex;gap:0;border-bottom:3px solid var(--creme-fonce);width:fit-content">
+        <button class="boutique-onglet active" data-onglet="particulier"
+          style="padding:.7rem 1.4rem;border:none;background:none;font-family:var(--f-titre);font-size:1rem;font-weight:700;color:var(--texte-leger);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s">
+          🛒 Boutique particuliers
+        </button>
+        <button class="boutique-onglet" data-onglet="pro"
+          style="padding:.7rem 1.4rem;border:none;background:none;font-family:var(--f-titre);font-size:1rem;font-weight:700;color:var(--texte-leger);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s">
+          🏭 Boutique professionnelle
+        </button>
+      </div>
+    </div>
+
+    <!-- ── PANEL PARTICULIERS ── -->
+    <div id="panel-particulier">
+      <div class="catalogue__header">
+        <h2 style="margin:0">Choisissez vos produits</h2>
+        <div class="catalogue__filtres">
+          <button class="filtre-btn active" data-filtre="tous">Tout</button>
+          <button class="filtre-btn" data-filtre="legumes">🥦 Légumes</button>
+          <button class="filtre-btn" data-filtre="fruits">🍅 Fruits</button>
+          <button class="filtre-btn" data-filtre="autres">🌾 Autres</button>
+        </div>
+      </div>
+      <div class="produits-grid" id="produits-grid">
+        <p style="grid-column:1/-1;text-align:center;color:var(--texte-leger)">Chargement des produits…</p>
+      </div>
+    </div>
+
+    <!-- ── PANEL PRO ── -->
+    <div id="panel-pro" style="display:none">
+      <div class="catalogue__header">
+        <div>
+          <h2 style="margin:0">Catalogue Professionnel</h2>
+          <p style="color:var(--texte-leger);margin-top:.3rem;font-size:.9rem">
+            Conditionnements en gros · Tarifs professionnels
+          </p>
+        </div>
+        <div class="catalogue__filtres">
+          <button class="filtre-btn-pro active" data-filtre-pro="tous">Tout</button>
+          <button class="filtre-btn-pro" data-filtre-pro="legumes">🥦 Légumes</button>
+          <button class="filtre-btn-pro" data-filtre-pro="fruits">🍅 Fruits</button>
+          <button class="filtre-btn-pro" data-filtre-pro="autres">🌾 Autres</button>
+        </div>
+      </div>
+      <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:var(--r);padding:var(--s) var(--m);margin-bottom:var(--m);font-size:.88rem;color:#92400e">
+        ⚠️ Les commandes professionnelles font l'objet d'une facturation et de modalités de paiement spécifiques. Adham vous contactera après validation de votre commande.
+      </div>
+      <div class="produits-grid" id="produits-pro-grid">
+        <p style="grid-column:1/-1;text-align:center;color:var(--texte-leger)">Chargement des produits professionnels…</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FINALISATION ════════════════════════════════ -->
+<section class="finalisation">
+  <div class="container">
+    <h2 class="section__titre">Finaliser ma commande</h2>
+    <div class="finalisation__inner">
+
+      <!-- Panier -->
+      <div class="panier">
+        <div class="panier__header"><h3>🛒 Mon panier</h3></div>
+        <div class="panier__liste" id="panier-liste">
+          <p class="panier__vide">Votre panier est vide.<br>Sélectionnez des produits ci-dessus.</p>
+        </div>
+        <div class="panier__total">
+          <span>Total estimé</span>
+          <span class="panier__total-val" id="panier-total">0,00&nbsp;€</span>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <div id="commande-form-wrap">
+        <form class="form-commande" id="form-commande" novalidate>
+
+          <!-- Coordonnées -->
+          <div class="form-section">
+            <div class="form-section__titre">👤 Vos coordonnées</div>
+            <div class="form-row">
+              <div class="form-group"><label for="prenom">Prénom <span class="req">*</span></label><input class="input" type="text" id="prenom" required placeholder="Prénom" autocomplete="given-name"></div>
+              <div class="form-group"><label for="nom">Nom <span class="req">*</span></label><input class="input" type="text" id="nom" required placeholder="Nom" autocomplete="family-name"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="telephone">Téléphone <span class="req">*</span></label><input class="input" type="tel" id="telephone" required placeholder="06 XX XX XX XX" autocomplete="tel"></div>
+              <div class="form-group"><label for="email">Email <small style="font-weight:400;opacity:.7">(optionnel — pour reçu)</small></label><input class="input" type="email" id="email" placeholder="votre@email.fr" autocomplete="email"></div>
+            </div>
+          </div>
+
+          <!-- Créneau -->
+          <div class="form-section">
+            <div class="form-section__titre">📅 Créneau de récupération</div>
+            <div class="form-group">
+              <label for="select-creneau">Choisissez votre créneau <span class="req">*</span></label>
+              <select class="input input--select" id="select-creneau" required>
+                <option value="">— Choisissez un créneau —</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Paiement -->
+          <div class="form-section">
+            <div class="form-section__titre">💳 Mode de paiement</div>
+            <div class="paiement-options">
+              <label class="paiement-option" data-paiement="espece">
+                <input type="radio" name="paiement" value="espece">
+                <span class="paiement-option__icon">💵</span>
+                <span class="paiement-option__label">Espèces</span>
+                <span class="paiement-option__desc">À la récupération</span>
+              </label>
+              <label class="paiement-option" data-paiement="paypal">
+                <input type="radio" name="paiement" value="paypal">
+                <span class="paiement-option__icon">🅿️</span>
+                <span class="paiement-option__label">PayPal</span>
+                <span class="paiement-option__desc">Paiement en ligne</span>
+              </label>
+              <label class="paiement-option" data-paiement="sumup">
+                <input type="radio" name="paiement" value="sumup">
+                <span class="paiement-option__icon">💳</span>
+                <span class="paiement-option__label">Carte (SumUp)</span>
+                <span class="paiement-option__desc">Paiement en ligne</span>
+              </label>
+            </div>
+            <div class="paiement-info" id="paiement-info-espece">💡 Vous réglerez lors de la récupération. Merci de prévoir la monnaie si possible.</div>
+            <div class="paiement-info" id="paiement-info-paypal">🔒 Vous serez redirigé vers PayPal après validation.</div>
+            <div class="paiement-info" id="paiement-info-sumup">🔒 Vous serez redirigé vers SumUp après validation.</div>
+          </div>
+
+          <!-- Commentaire & newsletter -->
+          <div class="form-section">
+            <div class="form-section__titre">💬 Informations complémentaires</div>
+            <div class="form-group">
+              <label for="commentaire">Commentaire <small style="font-weight:400;opacity:.7">(optionnel)</small></label>
+              <textarea class="input" id="commentaire" rows="3" placeholder="Un produit particulier à privilégier ? Une allergie ? Une demande spéciale ?"></textarea>
+            </div>
+            <label class="checkbox-line">
+              <input type="checkbox" id="newsletter">
+              Recevoir les disponibilités hebdomadaires par email
+            </label>
+          </div>
+
+          <!-- Validation -->
+          <div class="form-section">
+            <button class="btn-commander" id="btn-commander" type="submit" disabled>✅ Valider ma commande</button>
+            <p style="text-align:center;font-size:.79rem;color:var(--texte-leger);margin-top:var(--s)">
+              Champs <span style="color:var(--terre)">*</span> obligatoires. En validant, vous acceptez nos <a href="cgv.html">CGV</a>.
+            </p>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Succès -->
+      <!-- Succès espèces -->
+      <div class="commande-succes" id="commande-succes" style="display:none">
+        <span class="commande-succes__icon">🎉</span>
+        <h2>Commande reçue !</h2>
+        <p>Merci ! Adham vous contactera pour confirmer votre commande.</p>
+        <div class="commande-succes__recap">
+          <p><strong>N° de commande :</strong> <span id="succes-id"></span></p>
+          <p><strong>Total :</strong> <span id="succes-total"></span></p>
+          <p><span id="succes-paiement"></span></p>
+        </div>
+        <a href="../index.html" class="btn btn--primaire" style="margin-top:var(--m)">Retour à l'accueil</a>
+      </div>
+
+      <!-- Succès paiement en ligne -->
+      <div class="commande-succes" id="commande-succes-paiement" style="display:none">
+        <span class="commande-succes__icon">💳</span>
+        <h2>Commande enregistrée !</h2>
+        <p style="color:var(--terre);font-weight:700">⚠️ Votre commande sera préparée dès réception de votre paiement.</p>
+        <div class="commande-succes__recap">
+          <p><strong>N° de commande :</strong> <span id="succes-paiement-id"></span></p>
+          <p><strong>Montant à régler :</strong> <strong id="succes-paiement-total" style="color:var(--terre);font-size:1.2rem"></strong></p>
+        </div>
+
+        <!-- Zone paiement dynamique -->
+        <div id="succes-zone-paiement" style="margin:var(--m) 0"></div>
+
+        <div style="background:var(--creme);border-radius:var(--r);padding:var(--m);margin-top:var(--m);font-size:.88rem;color:var(--texte-leger);text-align:left">
+          <strong style="color:var(--texte)">📋 Important :</strong>
+          <ul style="margin:.5rem 0 0 1rem;line-height:1.8">
+            <li>Indiquez votre <strong>numéro de commande</strong> comme référence lors du paiement.</li>
+            <li>Votre commande sera confirmée dès réception du règlement.</li>
+            <li id="succes-contact-paiement" style="display:none"></li>
+          </ul>
+        </div>
+        <a href="../index.html" class="btn btn--secondaire" style="margin-top:var(--m)">Retour à l'accueil</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3 style="font-family:var(--f-titre);color:var(--vert-pale)">La Ferme des Garrates</h3>
+        <p>Maraîchage biologique à Sussargues (34).<br><small style="opacity:.65">lafermedesgarrates@gmail.com · 06 06 50 59 83</small></p>
+      </div>
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul class="footer__links">
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="ferme.html">Notre Ferme</a></li>
+          <li><a href="commandes.html">Commander</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Légal</h4>
+        <ul class="footer__links">
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="cgv.html">CGV</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 La Ferme des Garrates · Adham Moungui · Sussargues (34)</p>
+      <a href="https://www.facebook.com/lafermedesgarrates" target="_blank" rel="noopener" style="color:rgba(245,237,216,.45);font-size:.8rem">📘 Facebook</a>
+      <div class="footer__legal">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="cgv.html">CGV</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ MODAL AUTH ══════════════════════════════════ -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal">
+    <button class="modal__close" data-modal-close>✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth-tab="connexion">Se connecter</button>
+      <button class="auth-tab"        data-auth-tab="inscription">Créer un compte</button>
+    </div>
+    <div class="auth-body">
+      <div class="auth-panel active" data-auth-panel="connexion">
+        <h3 style="margin-bottom:var(--m)">Bon retour 🌿</h3>
+        <div class="auth-msg auth-msg--err" id="login-erreur"></div>
+        <form id="form-connexion" novalidate>
+          <div class="form-group"><label for="login-email">Email</label><input class="input" type="email" id="login-email" required placeholder="votre@email.fr" autocomplete="email"></div>
+          <div class="form-group"><label for="login-mdp">Mot de passe</label><input class="input" type="password" id="login-mdp" required placeholder="••••••••" autocomplete="current-password"></div>
+          <button type="submit" class="btn-auth">Se connecter →</button>
+        </form>
+      </div>
+      <div class="auth-panel" data-auth-panel="inscription">
+        <h3 style="margin-bottom:var(--m)">Rejoindre la ferme 🌱</h3>
+        <div class="auth-msg auth-msg--err" id="reg-erreur"></div>
+        <div class="auth-msg auth-msg--ok"  id="reg-succes"></div>
+        <form id="form-inscription" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="reg-prenom">Prénom <span class="req">*</span></label><input class="input" type="text" id="reg-prenom" required placeholder="Prénom"></div>
+            <div class="form-group"><label for="reg-nom">Nom <span class="req">*</span></label><input class="input" type="text" id="reg-nom" required placeholder="Nom"></div>
+          </div>
+          <div class="form-group"><label for="reg-telephone">Téléphone <span class="req">*</span></label><input class="input" type="tel" id="reg-telephone" required placeholder="06 XX XX XX XX"></div>
+          <div class="form-group"><label for="reg-email">Email <span class="req">*</span></label><input class="input" type="email" id="reg-email" required placeholder="votre@email.fr"></div>
+          <div class="form-group"><label for="reg-mdp">Mot de passe <span class="req">*</span></label><input class="input" type="password" id="reg-mdp" required placeholder="Min. 6 caractères"></div>
+          <div class="form-group"><label for="reg-mdp2">Confirmer <span class="req">*</span></label><input class="input" type="password" id="reg-mdp2" required placeholder="••••••••"></div>
+          <div class="form-group" style="margin-top:var(--s)">
+            <label class="checkbox-line" style="align-items:flex-start;gap:.6rem;cursor:pointer">
+              <input type="checkbox" id="reg-compte-pro" style="width:18px;height:18px;flex-shrink:0;accent-color:var(--terre);margin-top:3px">
+              <span style="font-size:.85rem;color:var(--texte-leger);line-height:1.4">
+                <strong style="color:var(--terre)">Compte professionnel</strong>
+                <span style="display:block;margin-top:.15rem">Je suis professionnel (restaurateur, revendeur, collectivité…) et je souhaite accéder au catalogue pro. Ma demande sera validée par Adham.</span>
+              </span>
+            </label>
+          </div>
+          <button type="submit" class="btn-auth">Créer mon compte →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COOKIES ═════════════════════════════════════ -->
+<div id="cookies-banner">
+  <div class="cookies__text">🍪 Ce site utilise des données locales pour gérer vos commandes et votre compte. <a href="confidentialite.html">En savoir plus</a></div>
+  <div class="cookies__actions">
+    <button class="btn-cookie-refuse" data-cookies-refuse>Refuser</button>
+    <button class="btn-cookie-accept" data-cookies-accept>Accepter</button>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/page-commandes.js"></script>
+</body>
+</html>

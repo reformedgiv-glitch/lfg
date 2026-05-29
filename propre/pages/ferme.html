@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notre Ferme — La Ferme des Garrates</title>
+  <meta name="description" content="Découvrez Adham Moungui et la Ferme des Garrates, maraîchage biologique à Sussargues. Histoire, pratiques bio et galerie photos.">
+  <meta property="og:title"       content="Notre Ferme — La Ferme des Garrates">
+  <meta property="og:description" content="Découvrez Adham Moungui et la Ferme des Garrates, maraîchage biologique à Sussargues.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .ferme-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--l); align-items:center; }
+    .ferme-photo { height:420px; border-radius:var(--r-lg); overflow:hidden; box-shadow:0 12px 40px var(--ombre); }
+    .ferme-photo img { width:100%; height:100%; object-fit:cover; }
+    .pratiques-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:var(--m); }
+    .pratique-card { background:var(--blanc); border-radius:var(--r-lg); padding:var(--l); border-left:4px solid var(--vert); }
+    .pratique-card--terre { border-left-color:var(--terre); }
+    .pratique-card--bois  { border-left-color:var(--bois); }
+    .pratique-card--clair { border-left-color:var(--vert-clair); }
+    .pratique-icon { font-size:2rem; margin-bottom:var(--s); display:block; }
+    .galerie { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--m); }
+    .galerie-item { aspect-ratio:4/3; border-radius:var(--r-lg); overflow:hidden; }
+    .galerie-item img { width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
+    .galerie-item:hover img { transform:scale(1.04); }
+    @media(max-width:860px) { .ferme-grid{grid-template-columns:1fr} .ferme-photo{height:280px} .galerie{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:560px) { .galerie{grid-template-columns:1fr} }
+
+    /* ── Bloc certification bio ── */
+    .certif-bloc {
+      margin-top: var(--xl);
+      background: var(--blanc);
+      border-radius: var(--r-lg);
+      padding: var(--l);
+      box-shadow: 0 4px 20px var(--ombre);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--l);
+      align-items: flex-start;
+      overflow: hidden;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .certif-gauche {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--m);
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+    .certif-titre { min-width: 0; overflow-wrap: break-word; word-break: break-word; }
+    .certif-droite {
+      flex: 1 1 200px;
+      min-width: 0;
+      border-left: 2px solid var(--creme-fonce);
+      padding-left: var(--l);
+    }
+    @media(max-width:600px) {
+      .certif-bloc  { padding: var(--m); gap: var(--m); }
+      .certif-gauche { flex-direction: row; align-items: center; }
+      .certif-droite { border-left: none; border-top: 2px solid var(--creme-fonce); padding-left: 0; padding-top: var(--m); flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="../index.html" class="nav__logo">
+      <img class="nav__logo-img" src="../assets/logo.jpg" alt="Logo La Ferme des Garrates" style="border-radius:6px;object-fit:contain;background:white;padding:2px">
+      <div class="nav__logo-text">La Ferme des Garrates<small>Maraîchage Bio · Sussargues</small></div>
+    </a>
+    <ul class="nav__links" data-nav-links>
+      <li><a href="../index.html">Accueil</a></li>
+      <li><a href="ferme.html" class="active">Notre Ferme</a></li>
+      <li><a href="commandes.html" class="nav__cta">🛒 Commander</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><div id="nav-user-zone"></div></li>
+    </ul>
+    <button class="nav__burger" data-burger aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div class="container breadcrumb__inner">
+    <a href="../index.html">Accueil</a>
+    <span class="breadcrumb__sep">›</span>
+    <span class="breadcrumb__current">Notre Ferme</span>
+  </div>
+</div>
+
+<!-- Hero ferme -->
+<section class="section section--dark" style="text-align:center;padding:var(--xl) 0">
+  <div class="container">
+    <span style="font-family:var(--f-accent);color:var(--vert-pale);font-size:1.3rem;display:block;margin-bottom:var(--s)">À notre sujet</span>
+    <h1 style="color:var(--blanc);margin-bottom:var(--m)">La Ferme des Garrates</h1>
+    <p style="color:rgba(245,237,216,.85);max-width:580px;margin:0 auto;font-size:1.05rem">Une ferme familiale biologique au cœur de l'Hérault, portée par la passion et le respect de la terre.</p>
+  </div>
+</section>
+
+<!-- Portrait Adham -->
+<section class="section">
+  <div class="container">
+    <div class="ferme-grid">
+      <div class="ferme-photo anim">
+        <img src="../assets/adham.jpg" alt="Adham Moungui, maraîcher à La Ferme des Garrates"
+             style="width:100%;height:100%;object-fit:cover;object-position:center 55%">
+      </div>
+      <div class="anim">
+        <span class="badge badge--vert" style="margin-bottom:var(--m)">Le maraîcher</span>
+        <h2>Adham Moungui</h2>
+        <p>Passionné par la terre et convaincu que bien manger commence par bien cultiver, Adham a créé la Ferme des Garrates avec une vision claire : proposer des légumes et fruits biologiques, locaux et de qualité, à des prix accessibles.</p>
+        <p>Chaque matin, il arpente ses parcelles à Sussargues, attentif à ses cultures, aux saisons et aux besoins de ses clients. Son engagement : vous livrer des produits récoltés à maturité, jamais traités, toujours frais.</p>
+        <blockquote style="border-left:4px solid var(--vert);padding:var(--m) var(--l);margin:var(--l) 0;font-family:var(--f-titre);font-size:1.1rem;color:var(--terre);font-style:italic">
+          "La terre nous donne ce dont elle est capable si on la respecte. C'est aussi simple que ça."
+          <footer style="font-family:var(--f-corps);font-size:.85rem;color:var(--texte-leger);font-style:normal;margin-top:.5rem">— Adham Moungui, fondateur</footer>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pratiques agricoles -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__titre anim"><h2>Nos pratiques agricoles</h2></div>
+    <div class="pratiques-grid">
+      <div class="pratique-card anim">
+        <span class="pratique-icon">🌱</span>
+        <h3>Agriculture biologique</h3>
+        <p>Aucun pesticide de synthèse, aucun engrais chimique. Nos cultures suivent les principes de l'agriculture biologique.</p>
+      </div>
+      <div class="pratique-card pratique-card--terre anim anim--d1">
+        <span class="pratique-icon">💧</span>
+        <h3>Gestion de l'eau</h3>
+        <p>Irrigation raisonnée, récupération des eaux de pluie et paillage pour limiter l'évaporation et préserver les ressources.</p>
+      </div>
+      <div class="pratique-card pratique-card--bois anim anim--d2">
+        <span class="pratique-icon">🤲</span>
+        <h3>Récolte à la main</h3>
+        <p>Chaque fruit et légume est récolté à la main, à maturité optimale, pour garantir la fraîcheur et la qualité gustative.</p>
+      </div>
+      <div class="pratique-card pratique-card--clair anim anim--d3">
+        <span class="pratique-icon">📍</span>
+        <h3>Circuit ultra-court</h3>
+        <p>De la ferme directement à votre table, sans intermédiaire. Zéro transport longue distance, zéro chambre froide industrielle.</p>
+      </div>
+    </div>
+
+    <!-- Certification bio -->
+    <div class="certif-bloc anim">
+      <!-- Gauche : logo + titre -->
+      <div class="certif-gauche">
+        <svg width="60" height="60" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Agriculture Biologique" style="flex-shrink:0">
+          <rect width="120" height="120" rx="8" fill="#006B3C"/>
+          <text x="60" y="52" font-family="Arial Black,sans-serif" font-size="36" font-weight="900" fill="white" text-anchor="middle">AB</text>
+          <text x="60" y="76" font-family="Arial,sans-serif" font-size="11" fill="white" text-anchor="middle">Agriculture</text>
+          <text x="60" y="90" font-family="Arial,sans-serif" font-size="11" fill="white" text-anchor="middle">Biologique</text>
+          <rect x="8" y="98" width="104" height="14" rx="3" fill="#004d2b"/>
+          <text x="60" y="109" font-family="Arial,sans-serif" font-size="9" fill="#7fce9f" text-anchor="middle">FR-BIO-01 · ECOCERT</text>
+        </svg>
+        <div class="certif-titre">
+          <div style="font-family:var(--f-titre);font-size:1rem;color:var(--vert-fonce);font-weight:700">Certifié Agriculture Biologique</div>
+          <div style="font-size:.78rem;color:var(--texte-leger);margin-top:.2rem">Organisme : <strong>Ecocert France</strong> · FR-BIO-01</div>
+          <div style="font-size:.78rem;color:var(--texte-leger)">Attestation 2025–2026</div>
+        </div>
+      </div>
+      <!-- Droite : surfaces -->
+      <div class="certif-droite">
+        <div style="font-size:.88rem;color:var(--texte-leger);line-height:1.9">
+          <div>🌿 <strong>2,83 ha</strong> de légumes biologiques certifiés</div>
+          <div>🌾 <strong>0,61 ha</strong> de jachère biologique</div>
+          <div>🌱 <strong>0,54 ha</strong> en 1ère année de conversion (juin 2024)</div>
+          <div>🦋 <strong>0,35 ha</strong> de surface de biodiversité</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Galerie -->
+<section class="section">
+  <div class="container">
+    <div class="section__titre anim"><h2>La ferme en images</h2></div>
+    <div class="galerie">
+      <div class="galerie-item anim"><img src="../assets/champs.jpg" alt="Les champs de la Ferme des Garrates" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="galerie-item anim anim--d1"><img src="../assets/vente.jpg" alt="Vente directe à la ferme" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="galerie-item anim anim--d2"><img src="../assets/semis.jpg" alt="Semis en serre" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="galerie-item anim anim--d3"><img src="../assets/mesclum.jpg" alt="Mescun et salades bio" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="galerie-item anim"><img src="../assets/stand.jpg" alt="Stand au marché" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="galerie-item anim anim--d1"><img src="../assets/lala.jpg" alt="La ferme et ses animaux" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section--dark" style="text-align:center">
+  <div class="container">
+    <h2 style="color:var(--blanc);margin-bottom:var(--m)">Envie de goûter nos produits ?</h2>
+    <a href="commandes.html" class="btn btn--primaire btn--lg">🛒 Passer une commande</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3 style="font-family:var(--f-titre);color:var(--vert-pale)">La Ferme des Garrates</h3>
+        <p>Maraîchage biologique à Sussargues (34).<br><small style="opacity:.65">lafermedesgarrates@gmail.com · 06 06 50 59 83</small></p>
+      </div>
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul class="footer__links">
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="ferme.html">Notre Ferme</a></li>
+          <li><a href="commandes.html">Commander</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Légal</h4>
+        <ul class="footer__links">
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="cgv.html">CGV</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 La Ferme des Garrates · Adham Moungui · Sussargues (34)</p>
+      <a href="https://www.facebook.com/lafermedesgarrates" target="_blank" rel="noopener" style="color:rgba(245,237,216,.45);font-size:.8rem">📘 Facebook</a>
+      <div class="footer__legal">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="cgv.html">CGV</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal">
+    <button class="modal__close" data-modal-close>✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth-tab="connexion">Se connecter</button>
+      <button class="auth-tab"        data-auth-tab="inscription">Créer un compte</button>
+    </div>
+    <div class="auth-body">
+      <div class="auth-panel active" data-auth-panel="connexion">
+        <h3 style="margin-bottom:var(--m)">Bon retour 🌿</h3>
+        <div class="auth-msg auth-msg--err" id="login-erreur"></div>
+        <form id="form-connexion" novalidate>
+          <div class="form-group"><label for="login-email">Email</label><input class="input" type="email" id="login-email" required placeholder="votre@email.fr" autocomplete="email"></div>
+          <div class="form-group"><label for="login-mdp">Mot de passe</label><input class="input" type="password" id="login-mdp" required placeholder="••••••••" autocomplete="current-password"></div>
+          <button type="submit" class="btn-auth">Se connecter →</button>
+        </form>
+      </div>
+      <div class="auth-panel" data-auth-panel="inscription">
+        <h3 style="margin-bottom:var(--m)">Rejoindre la ferme 🌱</h3>
+        <div class="auth-msg auth-msg--err" id="reg-erreur"></div>
+        <div class="auth-msg auth-msg--ok"  id="reg-succes"></div>
+        <form id="form-inscription" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="reg-prenom">Prénom <span class="req">*</span></label><input class="input" type="text" id="reg-prenom" required placeholder="Prénom"></div>
+            <div class="form-group"><label for="reg-nom">Nom <span class="req">*</span></label><input class="input" type="text" id="reg-nom" required placeholder="Nom"></div>
+          </div>
+          <div class="form-group"><label for="reg-telephone">Téléphone <span class="req">*</span></label><input class="input" type="tel" id="reg-telephone" required placeholder="06 XX XX XX XX"></div>
+          <div class="form-group"><label for="reg-email">Email <span class="req">*</span></label><input class="input" type="email" id="reg-email" required placeholder="votre@email.fr"></div>
+          <div class="form-group"><label for="reg-mdp">Mot de passe <span class="req">*</span></label><input class="input" type="password" id="reg-mdp" required placeholder="Min. 6 caractères"></div>
+          <div class="form-group"><label for="reg-mdp2">Confirmer <span class="req">*</span></label><input class="input" type="password" id="reg-mdp2" required placeholder="••••••••"></div>
+          <button type="submit" class="btn-auth">Créer mon compte →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cookies-banner">
+  <div class="cookies__text">🍪 Ce site utilise des données locales pour gérer vos commandes et votre compte. <a href="confidentialite.html">En savoir plus</a></div>
+  <div class="cookies__actions">
+    <button class="btn-cookie-refuse" data-cookies-refuse>Refuser</button>
+    <button class="btn-cookie-accept" data-cookies-accept>Accepter</button>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/auth.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    Utils.initBurger();
+    Utils.observerAnimations();
+    Auth.init();
+    Utils.initCookies();
+  });
+</script>
+</body>
+</html>

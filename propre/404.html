@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page introuvable — La Ferme des Garrates</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <img class="nav__logo-img" src="assets/logo.jpg" alt="Logo La Ferme des Garrates" style="border-radius:6px;object-fit:contain;background:white;padding:2px">
+      <div class="nav__logo-text">La Ferme des Garrates<small>Maraîchage Bio · Sussargues</small></div>
+    </a>
+    <ul class="nav__links" data-nav-links>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="pages/ferme.html">Notre Ferme</a></li>
+      <li><a href="pages/commandes.html" class="nav__cta">🛒 Commander</a></li>
+      <li><a href="pages/contact.html">Contact</a></li>
+    </ul>
+    <button class="nav__burger" data-burger aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="section section--alt" style="min-height:72vh;display:flex;align-items:center">
+  <div class="container">
+    <div class="page-404" style="flex-direction:column;gap:var(--m)">
+      <span class="page-404__num">404</span>
+      <h2>Cette page s'est perdue dans les champs !</h2>
+      <p style="max-width:420px;text-align:center;color:var(--texte-leger)">La page que vous cherchez n'existe pas ou a été déplacée. Pas de panique, revenez à l'accueil.</p>
+      <div style="display:flex;gap:var(--s);flex-wrap:wrap;justify-content:center;margin-top:var(--m)">
+        <a href="index.html"             class="btn btn--primaire btn--lg">🏠 Retour à l'accueil</a>
+        <a href="pages/commandes.html"   class="btn btn--secondaire btn--lg">🛒 Commander</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom" style="border:none;padding:var(--m) 0">
+      <p>© 2025 La Ferme des Garrates · Adham Moungui · Sussargues (34)</p>
+      <a href="https://www.facebook.com/lafermedesgarrates" target="_blank" rel="noopener" style="color:rgba(245,237,216,.45);font-size:.8rem">📘 Facebook</a>
+      <div class="footer__legal">
+        <a href="pages/mentions-legales.html">Mentions légales</a>
+        <a href="pages/confidentialite.html">Confidentialité</a>
+        <a href="pages/cgv.html">CGV</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>Utils.initBurger());</script>
+</body>
+</html>

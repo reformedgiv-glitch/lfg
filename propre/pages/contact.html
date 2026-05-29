@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Réseaux — La Ferme des Garrates</title>
+  <meta name="description" content="Contactez La Ferme des Garrates à Sussargues — téléphone, email, réseaux sociaux et plan d'accès.">
+  <meta property="og:title" content="Contact & Réseaux — La Ferme des Garrates">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--l); margin-bottom:var(--xl); }
+    .contact-card { background:var(--blanc); border-radius:var(--r-lg); padding:var(--l); box-shadow:0 4px 20px var(--ombre); border-top:4px solid var(--vert); }
+    .contact-ligne { display:flex; gap:var(--s); align-items:flex-start; margin-bottom:var(--m); font-size:.97rem; }
+    .contact-ligne .icon { font-size:1.3rem; flex-shrink:0; margin-top:2px; }
+    .contact-ligne a { color:var(--vert-fonce); font-weight:700; }
+    .contact-ligne a:hover { color:var(--terre); }
+    .contact-ligne small { display:block; color:var(--texte-leger); font-size:.82rem; margin-top:.15rem; }
+    .map-ph { height:300px; background:var(--creme-fonce); border:2px dashed var(--bois-clair); border-radius:var(--r-lg); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--bois); }
+    .map-ph .icon { font-size:3rem; margin-bottom:var(--s); }
+    .map-ph small { font-size:.8rem; margin-top:.4rem; opacity:.7; }
+    .reseaux-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:var(--m); }
+    .reseau-card { background:var(--blanc); border-radius:var(--r-lg); padding:var(--m) var(--l); box-shadow:0 2px 12px var(--ombre); text-align:center; transition:all var(--ease); border:2px solid var(--creme-fonce); text-decoration:none; display:block; }
+    .reseau-card:hover { border-color:var(--vert); transform:translateY(-3px); }
+    .reseau-card.hidden { display:none; }
+    .reseau-icon { font-size:2.5rem; display:block; margin-bottom:var(--s); }
+    .reseau-nom  { font-family:var(--f-titre); font-size:1.05rem; color:var(--terre); display:block; }
+    .reseau-handle { font-size:.82rem; color:var(--texte-leger); margin-top:.25rem; }
+    @media(max-width:700px) { .contact-grid{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="../index.html" class="nav__logo">
+      <img class="nav__logo-img" src="../assets/logo.jpg" alt="Logo La Ferme des Garrates" style="border-radius:6px;object-fit:contain;background:white;padding:2px">
+      <div class="nav__logo-text">La Ferme des Garrates<small>Maraîchage Bio · Sussargues</small></div>
+    </a>
+    <ul class="nav__links" data-nav-links>
+      <li><a href="../index.html">Accueil</a></li>
+      <li><a href="ferme.html">Notre Ferme</a></li>
+      <li><a href="commandes.html" class="nav__cta">🛒 Commander</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><div id="nav-user-zone"></div></li>
+    </ul>
+    <button class="nav__burger" data-burger aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div class="container breadcrumb__inner">
+    <a href="../index.html">Accueil</a>
+    <span class="breadcrumb__sep">›</span>
+    <span class="breadcrumb__current">Contact & Réseaux</span>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="section section--dark" style="text-align:center;padding:var(--xl) 0">
+  <div class="container">
+    <h1 style="color:var(--blanc);margin-bottom:var(--s)">Contact & Réseaux</h1>
+    <p style="color:rgba(245,237,216,.85);max-width:500px;margin:0 auto">N'hésitez pas à nous contacter pour toute question sur nos produits, nos disponibilités ou pour passer commande.</p>
+  </div>
+</section>
+
+<!-- Coordonnées + Carte -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Coordonnées -->
+      <div class="contact-card anim">
+        <h3 style="margin-bottom:var(--l)">📞 Nous contacter</h3>
+
+        <div class="contact-ligne" id="ligne-telephone">
+          <span class="icon">📱</span>
+          <div>
+            <a href="tel:0606505983" id="lien-telephone">06 06 50 59 83</a>
+            <small>Du lundi au samedi, 8h – 19h</small>
+          </div>
+        </div>
+
+        <div class="contact-ligne" id="ligne-email">
+          <span class="icon">✉️</span>
+          <div>
+            <a href="mailto:lafermedesgarrates@gmail.com" id="lien-email">lafermedesgarrates@gmail.com</a>
+            <small>Réponse sous 24h</small>
+          </div>
+        </div>
+
+        <div class="contact-ligne">
+          <span class="icon">📍</span>
+          <div>
+            <strong>La Ferme des Garrates</strong>
+            <small id="adresse-affichee">Lieu-dit Les Garrates<br>34160 Sussargues — Hérault</small>
+          </div>
+        </div>
+
+        <div class="contact-ligne">
+          <span class="icon">🕐</span>
+          <div>
+            <strong>Créneaux de récupération</strong>
+            <small id="creneaux-contact">Chargement…</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carte Google Maps -->
+      <div class="anim">
+        <h3 style="margin-bottom:var(--m)">🗺️ Nous trouver</h3>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2882.1!2d3.9850071!3d43.7095038!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b6a74cd5f4372d%3A0xa54e366f533410c9!2sLa%20Ferme%20des%20Garrates!5e0!3m2!1sfr!2sfr!4v1699000000000!5m2!1sfr!2sfr"
+          width="100%"
+          height="300"
+          style="border:0;border-radius:var(--r-lg);display:block"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="La Ferme des Garrates — Lieu-dit Les Garrates, 34160 Sussargues">
+        </iframe>
+        <p style="font-size:.83rem;color:var(--texte-leger);margin-top:var(--s);text-align:center">
+          Lieu-dit Les Garrates, 34160 Sussargues — à 15 min de Montpellier
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Réseaux sociaux -->
+    <div class="section__titre anim"><h2>Retrouvez-nous</h2><p>Nos actualités, photos et disponibilités sur Facebook</p></div>
+    <div style="max-width:280px">
+      <a href="https://www.facebook.com/lafermedesgarrates" target="_blank" rel="noopener"
+        class="reseau-card anim" style="display:block;text-align:center;text-decoration:none">
+        <span class="reseau-icon">📘</span>
+        <span class="reseau-nom">Facebook</span>
+        <span class="reseau-handle">La Ferme des Garrates</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section--dark" style="text-align:center">
+  <div class="container">
+    <h2 style="color:var(--blanc);margin-bottom:var(--m)">Prêt à commander ?</h2>
+    <a href="commandes.html" class="btn btn--primaire btn--lg">🛒 Voir les produits disponibles</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3 style="font-family:var(--f-titre);color:var(--vert-pale)">La Ferme des Garrates</h3>
+        <p>Maraîchage biologique à Sussargues (34).<br><small style="opacity:.65">lafermedesgarrates@gmail.com · 06 06 50 59 83</small></p>
+      </div>
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul class="footer__links">
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="ferme.html">Notre Ferme</a></li>
+          <li><a href="commandes.html">Commander</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Légal</h4>
+        <ul class="footer__links">
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="cgv.html">CGV</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 La Ferme des Garrates · Adham Moungui · Sussargues (34)</p>
+      <div class="footer__legal">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="cgv.html">CGV</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal">
+    <button class="modal__close" data-modal-close>✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth-tab="connexion">Se connecter</button>
+      <button class="auth-tab"        data-auth-tab="inscription">Créer un compte</button>
+    </div>
+    <div class="auth-body">
+      <div class="auth-panel active" data-auth-panel="connexion">
+        <h3 style="margin-bottom:var(--m)">Bon retour 🌿</h3>
+        <div class="auth-msg auth-msg--err" id="login-erreur"></div>
+        <form id="form-connexion" novalidate>
+          <div class="form-group"><label for="login-email">Email</label><input class="input" type="email" id="login-email" required placeholder="votre@email.fr" autocomplete="email"></div>
+          <div class="form-group"><label for="login-mdp">Mot de passe</label><input class="input" type="password" id="login-mdp" required placeholder="••••••••" autocomplete="current-password"></div>
+          <button type="submit" class="btn-auth">Se connecter →</button>
+        </form>
+      </div>
+      <div class="auth-panel" data-auth-panel="inscription">
+        <h3 style="margin-bottom:var(--m)">Rejoindre la ferme 🌱</h3>
+        <div class="auth-msg auth-msg--err" id="reg-erreur"></div>
+        <div class="auth-msg auth-msg--ok"  id="reg-succes"></div>
+        <form id="form-inscription" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="reg-prenom">Prénom <span class="req">*</span></label><input class="input" type="text" id="reg-prenom" required placeholder="Prénom"></div>
+            <div class="form-group"><label for="reg-nom">Nom <span class="req">*</span></label><input class="input" type="text" id="reg-nom" required placeholder="Nom"></div>
+          </div>
+          <div class="form-group"><label for="reg-telephone">Téléphone <span class="req">*</span></label><input class="input" type="tel" id="reg-telephone" required placeholder="06 XX XX XX XX"></div>
+          <div class="form-group"><label for="reg-email">Email <span class="req">*</span></label><input class="input" type="email" id="reg-email" required placeholder="votre@email.fr"></div>
+          <div class="form-group"><label for="reg-mdp">Mot de passe <span class="req">*</span></label><input class="input" type="password" id="reg-mdp" required placeholder="Min. 6 caractères"></div>
+          <div class="form-group"><label for="reg-mdp2">Confirmer <span class="req">*</span></label><input class="input" type="password" id="reg-mdp2" required placeholder="••••••••"></div>
+          <button type="submit" class="btn-auth">Créer mon compte →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cookies-banner">
+  <div class="cookies__text">🍪 Ce site utilise des données locales pour gérer vos commandes et votre compte. <a href="confidentialite.html">En savoir plus</a></div>
+  <div class="cookies__actions">
+    <button class="btn-cookie-refuse" data-cookies-refuse>Refuser</button>
+    <button class="btn-cookie-accept" data-cookies-accept>Accepter</button>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/auth.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  Utils.initBurger();
+  Utils.observerAnimations();
+  Auth.init();
+  Utils.initCookies();
+
+  // Remplir depuis CONFIG
+  // Téléphone (toujours renseigné)
+  document.getElementById('lien-telephone').href        = `tel:${CONFIG.TELEPHONE.replace(/\s/g,'')}`;
+  document.getElementById('lien-telephone').textContent = CONFIG.TELEPHONE;
+  // Email
+  document.getElementById('lien-email').href        = `mailto:${CONFIG.EMAIL}`;
+  document.getElementById('lien-email').textContent = CONFIG.EMAIL;
+  // Adresse
+  document.getElementById('adresse-affichee').innerHTML =
+    `${CONFIG.ADRESSE}<br>${CONFIG.VILLE} ${CONFIG.CODE_POSTAL} — Hérault`;
+
+  // Facebook : lien fixe dans le HTML
+
+  // Créneaux
+  const creneaux = await DB.getCreneaux(true);
+  const creneauxEl = document.getElementById('creneaux-contact');
+  if (creneauxEl) {
+    creneauxEl.innerHTML = creneaux.length
+      ? creneaux.map(c => c.label).join('<br>')
+      : '[Créneaux à configurer dans l\'admin]';
+  }
+});
+</script>
+</body>
+</html>
